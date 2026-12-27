@@ -636,6 +636,13 @@
   .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-el)}
   .shot img{width:100%;height:auto;display:block}
   .shot .cp{padding:9px 12px;font-family:var(--fm);font-size:11px;color:var(--text2);border-top:1px solid var(--line)}
+  .shots2{columns:2;column-gap:18px;margin-top:18px}
+  .shots2 .shot{break-inside:avoid;margin-bottom:18px}
+  .shots2 .shot.wide{column-span:all}
+  .shot a{display:block}
+  .shot .cp b{color:var(--text);font-weight:600;display:block;margin-bottom:3px;font-family:var(--fd);font-size:13px}
+  .shot .tag{display:inline-block;margin-right:8px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:10px;letter-spacing:.06em;color:var(--accent)}
+  @media(max-width:760px){.shots2{columns:1}}
 </style>
 <link rel="stylesheet" href="/motion.css">
 </head>
@@ -699,11 +706,17 @@
     </div>
   </div></section>
 
-  <section class="showcase"><div class="wrap">
-    <span class="eyebrow">En images</span>
-    <h2>La station de contrôle.</h2>
-    <div class="shots">
-      <figure class="shot"><img src="assets/sb/control-station.jpg" alt="SynchroniaBrain — station de contrôle : statut de la flotte, World Model 3D, chaîne Brain → Guard → Command Gate → Physical" loading="lazy" decoding="async"><figcaption class="cp">M3-A4 · Simulation — 2 drones PX4 + 1 robot terrestre · World Model partagé · Digital Twin 3D · gouvernance Brain → Guard → Command Gate</figcaption></figure>
+  <section class="showcase" id="images"><div class="wrap">
+    <span class="eyebrow">En images · captures réelles de la station</span>
+    <h2>La station de contrôle, en simulation.</h2>
+    <p class="lead">Ces captures viennent de la station SynchroniaBrain pendant les essais en simulation (Gazebo / PX4). Aucune machine physique n’est montrée : ce sont des scénarios reproductibles, rejouables et vérifiables.</p>
+    <div class="shots2">
+      <figure class="shot wide"><a href="assets/sb/cockpit-hangar.jpg" target="_blank" rel="noopener"><img src="assets/sb/cockpit-hangar.jpg" alt="SynchroniaBrain — cockpit : état de la flotte et Digital Twin 3D du hangar A" loading="lazy" decoding="async"></a><figcaption class="cp"><b><span class="tag">SIM</span>Cockpit &amp; Digital Twin 3D</b>État de la flotte, environnement 3D du World Model (hangar A, barrière, zone interdite, foyer simulé) et position de chaque machine. Core vivant, événements Gazebo/PX4.</figcaption></figure>
+      <figure class="shot"><a href="assets/sb/feu-foret.jpg" target="_blank" rel="noopener"><img src="assets/sb/feu-foret.jpg" alt="SynchroniaBrain — scénario feu de forêt sur le Digital Twin" loading="lazy" decoding="async"></a><figcaption class="cp"><b><span class="tag">SIM</span>Scénario feu de forêt</b>Flotte de 5 machines, incendie simulé, surfaces en feu et brûlées, largages, éléments menacés : le World Model consolide ce que les drones ont vu.</figcaption></figure>
+      <figure class="shot"><a href="assets/sb/kit-terrain.jpg" target="_blank" rel="noopener"><img src="assets/sb/kit-terrain.jpg" alt="SynchroniaBrain — kit terrain : contrôles avant mission" loading="lazy" decoding="async"></a><figcaption class="cp"><b><span class="tag">CONTRÔLES</span>Kit terrain · avant la mission</b>Pour chaque machine : fiche signée, liaison, autopilote, position, batterie ≥ 60 %, clés du Guard, caméra. Une machine non conforme est signalée en rouge avant tout départ.</figcaption></figure>
+      <figure class="shot"><figcaption class="cp" style="border-top:0;padding:16px 18px;line-height:1.7"><b style="font-size:14px">Ce que ces écrans montrent</b>✓ la chaîne Brain → Guard → Command Gate → Physical<br>✓ les contrôles avant mission, machine par machine<br>✓ un World Model partagé et des scénarios rejouables<b style="font-size:14px;margin-top:12px">Ce qu’ils ne montrent pas</b>✗ des machines physiques ni des essais terrain<br>✗ des performances mesurées en conditions réelles</figcaption></figure>
+      <figure class="shot"><a href="assets/sb/scenario-replan.jpg" target="_blank" rel="noopener"><img src="assets/sb/scenario-replan.jpg" alt="SynchroniaBrain — scénario scripté, acte 6 : replanification du robot" loading="lazy" decoding="async"></a><figcaption class="cp"><b><span class="tag">DÉMO</span>Scénario scripté · replanification</b>Acte 6 : le robot constate qu’un passage est trop étroit (0,42 m &lt; 0,70 m requis), propose une nouvelle route, et le Guard émet une nouvelle enveloppe d’autorité.</figcaption></figure>
+      <figure class="shot"><a href="assets/sb/decision-flow.jpg" target="_blank" rel="noopener"><img src="assets/sb/decision-flow.jpg" alt="SynchroniaBrain — flux Decision / Authority : Brain, Guard, Command Gate, Physical" loading="lazy" decoding="async"></a><figcaption class="cp"><b><span class="tag">GUARD</span>Decision / Authority Flow</b>Le Brain propose, le Guard valide selon la politique (couche réservée, batterie de retour base, distance aux personnes), la Command Gate reste verrouillée tant qu’aucun ordre signé n’est reçu.</figcaption></figure>
     </div>
   </div></section>
 
